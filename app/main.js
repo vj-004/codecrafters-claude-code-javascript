@@ -5,8 +5,9 @@ function Read(filePath){
 
     const content = fs.readFile(filePath, (err, data) => {
       if(err) throw err;
-      console.log(data.toString());
+      return data.toString();
     })
+    return content;
 
 
 }
@@ -70,7 +71,8 @@ async function main() {
   const fnArgs = JSON.parse(tool.function.arguments);
   // console.log('args', fnArgs);
   if(fnName === "Read"){
-    Read(fnArgs.file_path)
+    const data = Read(fnArgs.file_path);
+    console.log(data);
   }
   
 }
