@@ -143,7 +143,7 @@ async function main() {
           });
         }
         else if(fnName === "Bash"){
-          const result = Bash(fnArgs.command);
+          const result = await Bash(fnArgs.command);
           messages.push({
             role: "tool",
             tool_call_id: tool.id,
