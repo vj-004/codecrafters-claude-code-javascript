@@ -65,8 +65,11 @@ async function main() {
       const message = response.choices[0].message;
       if(message.tool_calls.length  === 0){
         // console.log(response.choices[0].message.content);
-        // messages.push(response.choices[0].message);
-        break;
+        messages.push(message);
+        if(!message.tool_calls || message.tool_calls.length === 0){
+          console.log(message.content);
+          break;
+        }
       }
 
       // console.log('tools: ', tools);
@@ -91,8 +94,6 @@ async function main() {
 
   }
 
-  const finalMessage = messages.pop();
-  console.log(finalMessage.content);
   
 }
 
