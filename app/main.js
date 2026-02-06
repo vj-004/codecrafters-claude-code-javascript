@@ -1,5 +1,5 @@
 import OpenAI from "openai";
-import { readFile } from 'fs/promises';
+import { readFile, writeFile } from 'fs/promises';
 
 async function Read(filePath){
 
@@ -7,6 +7,12 @@ async function Read(filePath){
   return content;
 
 }
+
+async function Write(filePath, content) {
+  await writeFile(filePath, content, 'utf8');
+}
+
+
 
 async function main() {
   const [, , flag, prompt] = process.argv;
@@ -50,6 +56,27 @@ async function main() {
                 "required": ["file_path"]
               }
             }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "Write",
+              "description": "Write content to a file",
+              "parameters": {
+                "type": "object",
+                "required": ["file_path", "content"],
+                "properties": {
+                  "file_path": {
+                    "type": "string",
+                    "description": "The path of the file to write to"
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "The content to write to the file"
+                  }
+                }
+              }
+            }
           }
         ]
       });
@@ -75,6 +102,14 @@ async function main() {
             role: "tool",
             tool_call_id: tool.id,
             content: data
+          });
+        }
+        else if(fnName === "Write"){
+          Write(fnArgs.file_path, fnArgs.content);
+          messages.push({
+            role: "tool",
+            tool_call_id: tool.id,
+            content: fnArgs.content
           });
         }
       }
