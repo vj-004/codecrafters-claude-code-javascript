@@ -62,7 +62,7 @@ async function main() {
 
   // TODO: Uncomment the lines below to pass the first stage
   const message = response.choices[0].message;
-  console.log(response.choices[0].message.content);
+  // console.log(response.choices[0].message.content);
   const tool = message.tool_calls[0];
   // console.log('tools: ', tools);
   // assuming only 1 tool is there in the tools_call array
