@@ -86,7 +86,7 @@ async function main() {
         }
       }
 
-      if(response.choices[0].finish_reason !== "stop") break;
+      if(response.choices[0].finish_reason === "stop") break;
 
   }
 
