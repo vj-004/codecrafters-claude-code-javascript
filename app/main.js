@@ -140,12 +140,13 @@ async function main() {
           });
         }
         else if(fnName === "Bash"){
-          const result = Bash(fnArgs.command);
-          messages.push({
-            role: "tool",
-            tool_call_id: tool.id,
-            content: result
-          });
+          console.log(fnArgs.command);
+          // const result = Bash(fnArgs.command);
+          // messages.push({
+          //   role: "tool",
+          //   tool_call_id: tool.id,
+          //   content: result
+          // });
         }
       }
 
