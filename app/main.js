@@ -65,7 +65,7 @@ async function main() {
       const message = response.choices[0].message;
       if(message.content){
         // console.log(response.choices[0].message.content);
-        messages.push(response.choices[0].message.content);
+        messages.push(response.choices[0].message);
       }
 
       // console.log('tools: ', tools);
