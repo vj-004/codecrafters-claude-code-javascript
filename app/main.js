@@ -17,7 +17,10 @@ async function Write(filePath, content) {
 const execAsync = promisify(exec);
 
 async function Bash(cmd) {
+  console.log('command: ', cmd);
+
   const { stdout, stderr } = await execAsync(cmd);
+  console.log("result: ", {stdout, stderr});
   if(stderr === "") return stdout;
   return stderr;
 }
@@ -140,13 +143,12 @@ async function main() {
           });
         }
         else if(fnName === "Bash"){
-          console.log(fnArgs.command);
-          // const result = Bash(fnArgs.command);
-          // messages.push({
-          //   role: "tool",
-          //   tool_call_id: tool.id,
-          //   content: result
-          // });
+          const result = Bash(fnArgs.command);
+          messages.push({
+            role: "tool",
+            tool_call_id: tool.id,
+            content: result
+          });
         }
       }
 
