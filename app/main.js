@@ -79,7 +79,7 @@ async function main() {
           const data = await Read(fnArgs.file_path);
           messages.push({
             role: "tool",
-            tool_call_id: tool.id,
+            tool_use_id: tool.id,
             content: data
           });
           // console.log(data);
