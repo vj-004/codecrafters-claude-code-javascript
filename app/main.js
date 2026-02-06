@@ -78,8 +78,8 @@ async function main() {
         if(fnName === "Read"){
           const data = await Read(fnArgs.file_path);
           messages.push({
-            role: "tool_result",
-            tool_use_id: tool.id,
+            role: "tool",
+            tool_call_id: tool.id,
             content: data
           });
           // console.log(data);
