@@ -63,9 +63,10 @@ async function main() {
 
       // TODO: Uncomment the lines below to pass the first stage
       const message = response.choices[0].message;
-      if(message.tool_calls.length  == 0){
+      if(message.tool_calls.length  === 0){
         // console.log(response.choices[0].message.content);
-        messages.push(response.choices[0].message);
+        // messages.push(response.choices[0].message);
+        break;
       }
 
       // console.log('tools: ', tools);
@@ -86,7 +87,7 @@ async function main() {
         }
       }
 
-      if(response.choices[0].finish_reason === "stop") break;
+      // if(response.choices[0].finish_reason === "stop") break;
 
   }
 
