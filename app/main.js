@@ -62,18 +62,16 @@ async function main() {
 
   // TODO: Uncomment the lines below to pass the first stage
   const message = response.choices[0].message;
-  // console.log("message: ",message);
-  if(message.content === ''){
-
-    const tools = message.tools_call[0];
-    // assuming only 1 tool is there in the tools_call array
-    const fnName = tools.function.name;
-    const fnArgs = JSON.parse(tools[0].function.arguments);
-    console.log('args', fnArgs);
-    if(fnName === "Read"){
-      Read(fnArgs.file_path)
-    }
-  }
+  console.log(response.choices[0].message.content);
+  const tools = message.tools_call;
+  console.log('tools: ', tools);
+  // assuming only 1 tool is there in the tools_call array
+  // const fnName = tools.function.name;
+  // const fnArgs = JSON.parse(tools[0].function.arguments);
+  // console.log('args', fnArgs);
+  // if(fnName === "Read"){
+  //   Read(fnArgs.file_path)
+  // }
   
 }
 
