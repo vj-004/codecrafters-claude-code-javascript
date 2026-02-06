@@ -1,14 +1,10 @@
 import OpenAI from "openai";
-import fs from 'fs';
+import { readFile } from 'fs/promises';
 
-function Read(filePath){
+async function Read(filePath){
 
-    const content = fs.readFile(filePath, (err, data) => {
-      if(err) throw err;
-      return data.toString();
-    });
-    console.log('content: ', content);
-    return content;
+  const content = await readFile(filePath, 'utf8');
+  return content;
 
 
 }
