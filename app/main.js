@@ -6,7 +6,8 @@ function Read(filePath){
     const content = fs.readFile(filePath, (err, data) => {
       if(err) throw err;
       return data.toString();
-    })
+    });
+    console.log('content: ', content);
     return content;
 
 
