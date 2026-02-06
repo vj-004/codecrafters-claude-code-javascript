@@ -72,6 +72,7 @@ async function main() {
     // assuming only 1 tool is there in the tools_call array
     const fnName = tools[0].function.name;
     const fnArgs = JSON.parse(tools[0].function.arguments);
+    console.log('args', fnArgs);
     if(fnName === "Read"){
       Read(fnArgs.file_path)
     }
