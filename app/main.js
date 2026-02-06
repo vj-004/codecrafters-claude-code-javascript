@@ -65,7 +65,7 @@ async function main() {
         break;
       }
 
-
+      console.log(messages);
       if(message.tool_calls){
         const tool = message.tool_calls[0];
         const fnName = tool.function.name;
