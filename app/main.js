@@ -64,9 +64,10 @@ async function main() {
   const message = response.choices[0].message;
   // console.log("message: ",message);
   if(message.content === ''){
-    const tools = message.tools_call;
+
+    const tools = message.tools_call[0];
     // assuming only 1 tool is there in the tools_call array
-    const fnName = tools[0].function.name;
+    const fnName = tools.function.name;
     const fnArgs = JSON.parse(tools[0].function.arguments);
     console.log('args', fnArgs);
     if(fnName === "Read"){
