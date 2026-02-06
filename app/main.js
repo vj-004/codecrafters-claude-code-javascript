@@ -63,7 +63,7 @@ async function main() {
 
       // TODO: Uncomment the lines below to pass the first stage
       const message = response.choices[0].message;
-      if(message.content){
+      if(message.tool_calls.length  == 0){
         // console.log(response.choices[0].message.content);
         messages.push(response.choices[0].message);
       }
