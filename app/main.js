@@ -1,4 +1,16 @@
 import OpenAI from "openai";
+import fs from 'fs';
+
+function Read(filePath){
+
+    const content = fs.readFile(filePath, (err, data) => {
+      if(err) throw err;
+      return data;
+    })
+
+    return content;
+
+}
 
 async function main() {
   const [, , flag, prompt] = process.argv;
@@ -50,7 +62,23 @@ async function main() {
   console.error("Logs from your program will appear here!");
 
   // TODO: Uncomment the lines below to pass the first stage
-  console.log(response.choices[0].message.content);
+  const message = response.choices[0].message;
+  if(message.content !== null){
+    console.log(response.choices[0].message.content);
+  }
+  else{
+
+    const tools = message.tools_call;
+
+    // assuming only 1 tool is there in the tools_call array
+    const fnName = tools[0].function.name;
+    const fnArgs = JSON.parse(tools[0].function.arguments);
+    if(fnName === "Read"){
+      console.log(Read(fnArgs.filePath));
+    }
+
+  }
+  
 }
 
 main();
