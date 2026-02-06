@@ -59,16 +59,21 @@ async function main() {
 
   // TODO: Uncomment the lines below to pass the first stage
   const message = response.choices[0].message;
+  if(message.content){
+    const tool = message.tool_calls[0];
+  }
   // console.log(response.choices[0].message.content);
-  const tool = message.tool_calls[0];
+  
   // console.log('tools: ', tools);
   // assuming only 1 tool is there in the tools_call array
-  const fnName = tool.function.name;
-  const fnArgs = JSON.parse(tool.function.arguments);
-  // console.log('args', fnArgs);
-  if(fnName === "Read"){
-    const data = await Read(fnArgs.file_path);
-    console.log(data);
+  if(message.tool_calls){
+    const fnName = tool.function.name;
+    const fnArgs = JSON.parse(tool.function.arguments);
+    // console.log('args', fnArgs);
+    if(fnName === "Read"){
+      const data = await Read(fnArgs.file_path);
+      console.log(data);
+    }
   }
   
 }
