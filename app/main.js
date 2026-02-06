@@ -1,5 +1,7 @@
 import OpenAI from "openai";
 import { readFile, writeFile } from 'fs/promises';
+import { exec } from 'child_process';
+import { promisify } from 'util';
 
 async function Read(filePath){
 
@@ -10,6 +12,14 @@ async function Read(filePath){
 
 async function Write(filePath, content) {
   await writeFile(filePath, content, 'utf8');
+}
+
+const execAsync = promisify(exec);
+
+async function Bash(cmd) {
+  const { stdout, stderr } = await execAsync(cmd);
+  if(stderr === "") return stdout;
+  return stderr;
 }
 
 
@@ -77,6 +87,23 @@ async function main() {
                 }
               }
             }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "Bash",
+              "description": "Execute a shell command",
+              "parameters": {
+                "type": "object",
+                "required": ["command"],
+                "properties": {
+                  "command": {
+                    "type": "string",
+                    "description": "The command to execute"
+                  }
+                }
+              }
+            }
           }
         ]
       });
@@ -110,6 +137,14 @@ async function main() {
             role: "tool",
             tool_call_id: tool.id,
             content: fnArgs.content
+          });
+        }
+        else if(fnName === "Bash"){
+          const result = Bash(fnArgs.command);
+          messages.push({
+            role: "tool",
+            tool_call_id: tool.id,
+            content: result
           });
         }
       }
