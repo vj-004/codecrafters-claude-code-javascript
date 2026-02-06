@@ -63,13 +63,8 @@ async function main() {
   // TODO: Uncomment the lines below to pass the first stage
   const message = response.choices[0].message;
   // console.log("message: ",message);
-  if(message.content !== null || message.content !== ''){
-    console.log(response.choices[0].message.content);
-  }
-  else{
-
+  if(message.content === ''){
     const tools = message.tools_call;
-
     // assuming only 1 tool is there in the tools_call array
     const fnName = tools[0].function.name;
     const fnArgs = JSON.parse(tools[0].function.arguments);
@@ -77,7 +72,6 @@ async function main() {
     if(fnName === "Read"){
       Read(fnArgs.file_path)
     }
-
   }
   
 }
