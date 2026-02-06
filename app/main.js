@@ -6,7 +6,6 @@ async function Read(filePath){
   const content = await readFile(filePath, 'utf8');
   return content;
 
-
 }
 
 async function main() {
@@ -68,7 +67,7 @@ async function main() {
   const fnArgs = JSON.parse(tool.function.arguments);
   // console.log('args', fnArgs);
   if(fnName === "Read"){
-    const data = Read(fnArgs.file_path);
+    const data = await Read(fnArgs.file_path);
     console.log(data);
   }
   
