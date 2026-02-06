@@ -26,55 +26,72 @@ async function main() {
     baseURL: baseURL,
   });
 
-  const response = await client.chat.completions.create({
-    model: "anthropic/claude-haiku-4.5",
-    messages: [{ role: "user", content: prompt }],
-    tools: [
-      {
-        "type": "function",
-        "function": {
-          "name": "Read",
-          "description": "Read and return the contents of a file",
-          "parameters": {
-            "type": "object",
-            "properties": {
-              "file_path": {
-                "type": "string",
-                "description": "The path to the file to read"
+  const messages = [{ role: "user", content: prompt }];
+
+  while(true){
+
+      const response = await client.chat.completions.create({
+        model: "anthropic/claude-haiku-4.5",
+        messages: messages,
+        tools: [
+          {
+            "type": "function",
+            "function": {
+              "name": "Read",
+              "description": "Read and return the contents of a file",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "file_path": {
+                    "type": "string",
+                    "description": "The path to the file to read"
+                  }
+                },
+                "required": ["file_path"]
               }
-            },
-            "required": ["file_path"]
+            }
           }
+        ]
+      });
+
+      if (!response.choices || response.choices.length === 0) {
+        throw new Error("no choices in response");
+      }
+
+      // You can use print statements as follows for debugging, they'll be visible when running tests.
+      console.error("Logs from your program will appear here!");
+
+      // TODO: Uncomment the lines below to pass the first stage
+      const message = response.choices[0].message;
+      if(message.content){
+        // console.log(response.choices[0].message.content);
+        messages.push(response.choices[0].message.content);
+      }
+
+      // console.log('tools: ', tools);
+      // assuming only 1 tool is there in the tools_call array
+      if(message.tool_calls){
+        const tool = message.tool_calls[0];
+        const fnName = tool.function.name;
+        const fnArgs = JSON.parse(tool.function.arguments);
+        // console.log('args', fnArgs);
+        if(fnName === "Read"){
+          const data = await Read(fnArgs.file_path);
+          messages.push({
+            role: "tool",
+            tool_call_id: tool.id,
+            content: data
+          });
+          // console.log(data);
         }
       }
-    ]
-  });
 
-  if (!response.choices || response.choices.length === 0) {
-    throw new Error("no choices in response");
+      if(response.choices[0].finish_reason !== "stop") break;
+
   }
 
-  // You can use print statements as follows for debugging, they'll be visible when running tests.
-  console.error("Logs from your program will appear here!");
-
-  // TODO: Uncomment the lines below to pass the first stage
-  const message = response.choices[0].message;
-  if(message.content){
-    console.log(response.choices[0].message.content);
-  }
-
-  // console.log('tools: ', tools);
-  // assuming only 1 tool is there in the tools_call array
-  if(message.tool_calls){
-    const tool = message.tool_calls[0];
-    const fnName = tool.function.name;
-    const fnArgs = JSON.parse(tool.function.arguments);
-    // console.log('args', fnArgs);
-    if(fnName === "Read"){
-      const data = await Read(fnArgs.file_path);
-      console.log(data);
-    }
-  }
+  const finalMessage = messages.pop();
+  console.log(finalMessage.content);
   
 }
 
