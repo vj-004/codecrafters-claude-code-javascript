@@ -58,27 +58,18 @@ async function main() {
         throw new Error("no choices in response");
       }
 
-      // You can use print statements as follows for debugging, they'll be visible when running tests.
-      console.error("Logs from your program will appear here!");
-
-      // TODO: Uncomment the lines below to pass the first stage
       const message = response.choices[0].message;
-      if(message.tool_calls.length  === 0){
-        // console.log(response.choices[0].message.content);
-        messages.push(message);
-        if(!message.tool_calls || message.tool_calls.length === 0){
-          console.log(message.content);
-          break;
-        }
+      messages.push(message);
+      if(!message.tool_calls || message.tool_calls.length === 0){
+        console.log(message.content);
+        break;
       }
 
-      // console.log('tools: ', tools);
-      // assuming only 1 tool is there in the tools_call array
+
       if(message.tool_calls){
         const tool = message.tool_calls[0];
         const fnName = tool.function.name;
         const fnArgs = JSON.parse(tool.function.arguments);
-        // console.log('args', fnArgs);
         if(fnName === "Read"){
           const data = await Read(fnArgs.file_path);
           messages.push({
@@ -86,11 +77,8 @@ async function main() {
             tool_call_id: tool.id,
             content: data
           });
-          // console.log(data);
         }
       }
-
-      // if(response.choices[0].finish_reason === "stop") break;
 
   }
 
